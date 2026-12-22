@@ -4,8 +4,8 @@ import { ENV } from "./env";
 const redis = new Redis({
   host: ENV.REDIS_HOST,
   port: ENV.REDIS_PORT,
-  password: ENV.REDIS_PASSWORD,
-  tls: {},
+  password: ENV.REDIS_PASSWORD || undefined,
+  tls: ENV.REDIS_TLS === "true" ? {} : undefined,
 
   retryStrategy: (times) => Math.min(times * 50, 2000),
 });

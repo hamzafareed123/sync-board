@@ -1,0 +1,44 @@
+import http from "k6/http";
+import { sleep, check } from "k6";
+import { htmlReport } from "https://raw.githubusercontent.com/benc-uk/k6-reporter/main/dist/bundle.js";
+
+export const options = {
+  stages: [
+    { duration: "30s", target: 10 },
+    { duration: "1m", target: 20 },
+    { duration: "2m", target: 20 },
+    { duration: "30s", target: 0 },
+  ],
+  thresholds: {
+    http_req_duration: ["p(95)<500"],
+    http_req_failed: ["rate<0.01"],
+    checks: ["rate>0.99"],
+  },
+};
+
+const BASE_URL = __ENV.BASE_URL || "http://localhost:3000";
+export default function () {
+  const res = http.post(
+    `${BASE_URL}/api/auth/login`,
+    JSON.stringify({
+      email: "hamzafareed616@gmail.com",
+      password: "Hamza@123",
+    }),
+    { headers: { "Content-Type": "application/json" } },
+  );
+
+  check(res, {
+    "status is 200": (r) => r.status === 200,
+  });
+
+  if (res.status !== 200) {
+    console.log(`Status is: ${res.status} Body: ${res.body}`);
+  }
+  sleep(1);
+}
+
+export function handleSummary(data) {
+  return {
+    "results/load.html": htmlReport(data),
+  };
+}
