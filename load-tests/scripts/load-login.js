@@ -17,12 +17,15 @@ export const options = {
 };
 
 const BASE_URL = __ENV.BASE_URL || "http://localhost:3000";
+const EMAIL= __ENV.EMAIL || "loadtest@test.com" ;
+const PASSWORD= __ENV.PASSWORD || "Test@12345";
+
 export default function () {
   const res = http.post(
     `${BASE_URL}/api/auth/login`,
     JSON.stringify({
-      email: "hamzafareed616@gmail.com",
-      password: "Hamza@123",
+      email: EMAIL,
+      password: PASSWORD,
     }),
     { headers: { "Content-Type": "application/json" } },
   );
