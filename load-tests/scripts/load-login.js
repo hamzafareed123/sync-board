@@ -42,6 +42,6 @@ export default function () {
 
 export function handleSummary(data) {
   return {
-    "results/load.html": htmlReport(data),
+    "results/load-login.html": htmlReport(data),
   };
 }

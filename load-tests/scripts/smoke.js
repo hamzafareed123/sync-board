@@ -36,6 +36,6 @@ export default function () {
 
 export function handleSummary(data) {
   return {
-    "results/smoke.html": htmlReport(data),
+    "results/smoke-login.html": htmlReport(data),
   };
 }
