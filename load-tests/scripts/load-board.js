@@ -29,7 +29,7 @@ export function setup() {
 }
 
 export default function (data) {
-  const res = http.get(`${BASE_URL}/api/room`, {   // change to your endpoint
+  const res = http.get(`${BASE_URL}/api/room`, {   
     headers: { Authorization: `Bearer ${data.token}` },
   });
   check(res, { 'status is 200': (r) => r.status === 200 });
@@ -41,5 +41,5 @@ export default function (data) {
 }
 
 export function handleSummary(data) {
-  return { 'results/boards.html': htmlReport(data) };
+  return { 'results/load-board.html': htmlReport(data) };
 }
