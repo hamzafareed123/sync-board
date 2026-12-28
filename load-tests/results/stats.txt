@@ -1,0 +1,5 @@
+15:51:18
+sync-board-frontend-1 0.00% 68.42MiB / 7.627GiB
+sync-board-backend-1 0.40% 84.62MiB / 512MiB
+sync-board-redis-1 0.60% 5.887MiB / 7.627GiB
+sync-board-mongo-1 2.75% 97.11MiB / 7.627GiB
