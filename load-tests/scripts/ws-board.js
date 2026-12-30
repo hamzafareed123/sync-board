@@ -11,7 +11,7 @@ const wsErrors = new Counter('ws_errors');
 export const options = {
   stages: [
     { duration: '30s', target: 15 },
-    { duration: '1m',  target: 30 },
+    { duration: '1m',  target: 40 },
     { duration: '10s', target: 0 },
   ],
   thresholds: {
